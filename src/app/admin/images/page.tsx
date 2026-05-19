@@ -43,12 +43,10 @@ export default function AdminImagesPage() {
 
     const fileName = file.name.trim().replace(/\s+/g, "-");
 
-    const { error } = await supabase.storage
-      .from(BUCKET)
-      .upload(fileName, file, {
-        cacheControl: "3600",
-        upsert: true,
-      });
+    const { error } = await supabase.storage.from(BUCKET).upload(fileName, file, {
+      cacheControl: "3600",
+      upsert: true,
+    });
 
     if (error) setError(error.message);
     setUploading(false);
