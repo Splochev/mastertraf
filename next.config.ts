@@ -34,7 +34,16 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Keep the number of distinct variants low: every uncached
+    // (src, width, format) combination is a billed transformation on Vercel.
+    formats: ["image/webp"],
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [64, 128, 256],
+    // Cache optimized images for 31 days instead of the 4h default, so
+    // crawlers revisiting pages don't trigger re-transformations.
+    // Note: replacing a Supabase file under the same name may serve the old
+    // version for up to 31 days — upload under a new name to bust it.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: "https",

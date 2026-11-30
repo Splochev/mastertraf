@@ -5,6 +5,31 @@ import { useEffect, useState, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 const BUCKET = "images";
+const MAX_DIMENSION = 1920;
+const WEBP_QUALITY = 0.8;
+
+// Resize to at most MAX_DIMENSION on the longest side and re-encode as WebP,
+// so we never store (or make Vercel transform) multi-megabyte originals.
+async function convertToWebp(file: File): Promise<Blob> {
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+  const scale = Math.min(1, MAX_DIMENSION / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas не се поддържа от браузъра.");
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/webp", WEBP_QUALITY)
+  );
+  // Browsers that can't encode WebP silently fall back to PNG.
+  if (!blob || blob.type !== "image/webp") {
+    throw new Error("Браузърът не поддържа конвертиране към WebP. Използвайте Chrome, Edge или Firefox.");
+  }
+  return blob;
+}
 
 export default function AdminImagesPage() {
   const supabase = createClient();
@@ -41,14 +66,21 @@ export default function AdminImagesPage() {
     setUploading(true);
     setError("");
 
-    const fileName = file.name.trim().replace(/\s+/g, "-");
+    const baseName = file.name.trim().replace(/\.[^.]+$/, "").trim().replace(/\s+/g, "-");
+    const fileName = `${baseName}.webp`;
 
-    const { error } = await supabase.storage.from(BUCKET).upload(fileName, file, {
-      cacheControl: "3600",
-      upsert: true,
-    });
+    try {
+      const webp = await convertToWebp(file);
+      const { error } = await supabase.storage.from(BUCKET).upload(fileName, webp, {
+        contentType: "image/webp",
+        cacheControl: "2678400", // 31 days, matches images.minimumCacheTTL
+        upsert: true,
+      });
+      if (error) setError(error.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Неуспешна обработка на изображението.");
+    }
 
-    if (error) setError(error.message);
     setUploading(false);
     e.target.value = "";
     fetchFiles();

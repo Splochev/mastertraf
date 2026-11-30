@@ -42,3 +42,6 @@ next-env.d.ts
 
 # supabase migration folder (top-level only, not src/lib/supabase/)
 /supabase
+
+# DB backups written by scripts/*
+/scripts/backups/
