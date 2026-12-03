@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/utils/jsonLd";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 
@@ -24,7 +25,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <nav aria-label="Breadcrumb" className="text-sm text-neutral-500">
         <ol className="flex flex-wrap items-center gap-1">
