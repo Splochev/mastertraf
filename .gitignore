@@ -42,3 +42,4 @@ next-env.d.ts
 
 # supabase migration folder (top-level only, not src/lib/supabase/)
 /supabase
+mastertraf-gsc-516606-e064b8cd9860.json
