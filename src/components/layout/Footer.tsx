@@ -41,10 +41,10 @@ export async function Footer() {
               Продукти
             </h3>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/produkti?category=spoteri" className="hover:text-primary-400 transition-colors">Спотери</Link></li>
-              <li><Link href="/produkti?category=starterno-zaradni" className="hover:text-primary-400 transition-colors">Стартерно-зарядни</Link></li>
-              <li><Link href="/produkti?category=transformatori" className="hover:text-primary-400 transition-colors">Трансформатори</Link></li>
-              <li><Link href="/produkti?category=telopodavashti" className="hover:text-primary-400 transition-colors">Телоподаващи</Link></li>
+              <li><Link href="/produkti/kategoriya/spoteri" className="hover:text-primary-400 transition-colors">Спотери</Link></li>
+              <li><Link href="/produkti/kategoriya/starterno-zaradni" className="hover:text-primary-400 transition-colors">Стартерно-зарядни</Link></li>
+              <li><Link href="/produkti/kategoriya/transformatori" className="hover:text-primary-400 transition-colors">Трансформатори</Link></li>
+              <li><Link href="/produkti/kategoriya/telopodavashti" className="hover:text-primary-400 transition-colors">Телоподаващи</Link></li>
             </ul>
           </nav>
 

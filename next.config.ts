@@ -31,6 +31,13 @@ const nextConfig: NextConfig = {
       { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/wp-admin/:path*", destination: "/", permanent: true },
       { source: "/wp-login.php", destination: "/", permanent: true },
+      // Old category filter URLs -> category landing pages
+      {
+        source: "/produkti",
+        has: [{ type: "query", key: "category", value: "(?<cat>[a-z0-9-]+)" }],
+        destination: "/produkti/kategoriya/:cat",
+        permanent: true,
+      },
     ];
   },
   images: {

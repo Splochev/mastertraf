@@ -59,6 +59,9 @@ export default async function ProductPage({
         <Breadcrumbs
           items={[
             { label: "Продукти", href: "/produkti" },
+            ...(product.categorySlug && product.category
+              ? [{ label: product.category, href: `/produkti/kategoriya/${product.categorySlug}` }]
+              : []),
             { label: product.nameBg },
           ]}
         />
