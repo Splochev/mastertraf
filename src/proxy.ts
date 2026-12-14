@@ -47,7 +47,7 @@ export async function proxy(request: NextRequest) {
   // Login page: redirect to dashboard if already authenticated
   if (pathname === "/admin" && user) {
     const url = request.nextUrl.clone();
-    url.pathname = "/admin/products";
+    url.pathname = "/admin/dashboard";
     return NextResponse.redirect(url);
   }
 

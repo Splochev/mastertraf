@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 
 const navItems = [
+  { href: "/admin/dashboard", label: "Табло" },
   { href: "/admin/products", label: "Продукти" },
   { href: "/admin/services", label: "Услуги" },
   { href: "/admin/faq", label: "ЧЗВ" },
@@ -83,7 +84,7 @@ export default function AdminLayout({
     <div className="flex min-h-screen">
       <aside className="w-64 shrink-0 border-r border-neutral-200 bg-neutral-900 p-5">
         <Link
-          href="/admin/products"
+          href="/admin/dashboard"
           className="mb-8 flex items-center gap-2"
         >
           <Image src="/logo.jpg" alt="MASTERTRAF" width={150} height={40} className="h-10 w-auto" />
