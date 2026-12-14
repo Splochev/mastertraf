@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaDescription, pageTitle } from "@/utils/seoText";
 import Link from "next/link";
 import { getProducts, getProductBySlug } from "@/data/products";
 import { getCompanyInfo } from "@/data/company";
@@ -22,12 +23,12 @@ export async function generateMetadata({
   if (!product) return {};
 
   return {
-    title: product.nameBg,
-    description: product.shortDescriptionBg,
+    title: pageTitle(product.nameBg),
+    description: metaDescription(product.shortDescriptionBg),
     alternates: { canonical: `/produkti/${product.slug}` },
     openGraph: {
-      title: product.nameBg,
-      description: product.shortDescriptionBg,
+      title: product.nameBg.trim(),
+      description: metaDescription(product.shortDescriptionBg),
       type: "website",
       images: [{ url: product.image, width: 800, height: 600, alt: product.nameBg }],
     },

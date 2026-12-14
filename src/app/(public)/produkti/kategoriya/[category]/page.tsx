@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metaDescription, pageTitle } from "@/utils/seoText";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategories, getProducts, getProductsByCategory } from "@/data/products";
@@ -31,8 +32,8 @@ export async function generateMetadata({
   const content = getCategoryContent(category.slug, category.name);
 
   return {
-    title: content.title,
-    description: content.description,
+    title: pageTitle(content.title),
+    description: metaDescription(content.description),
     alternates: { canonical: `/produkti/kategoriya/${category.slug}` },
     openGraph: { title: content.title, description: content.description, type: "website" },
   };

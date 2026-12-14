@@ -5,7 +5,7 @@ import { WebPageSchema } from "@/components/seo/StructuredData";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "За нас – МАСТЕРТРАФ | Семеен бизнес за заваръчна техника",
+  title: "За нас – семеен бизнес за заваръчна техника",
   description:
     "МАСТЕРТРАФ е семеен бизнес в София, специализиран в ремонт и изработка на трансформатори и заваръчна техника. Професионализъм, честност и индивидуален подход.",
   alternates: { canonical: "/za-nas" },

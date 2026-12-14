@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Карта на сайта",
-  description: "Карта на сайта на МАСТЕРТРАФ – всички страници, продукти и услуги.",
+  description: "Карта на сайта на МАСТЕРТРАФ – всички страници: спотери, зарядни и стартерно-зарядни устройства, трансформатори и услуги.",
   alternates: { canonical: "/sitemap-html" },
   robots: { index: true, follow: true },
 };

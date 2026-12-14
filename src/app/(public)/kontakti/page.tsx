@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ContactPageSchema } from "@/components/seo/StructuredData";
 
 export const metadata: Metadata = {
-  title: "Контакти – МАСТЕРТРАФ | Телефон, адрес и работно време",
+  title: "Контакти – телефон, адрес и работно време",
   description:
     "Свържете се с МАСТЕРТРАФ в София, Овча купел. Телефон: +359 888 709 404. Работно време: Понеделник-Петък 9:00-18:00. Email: transformatori@abv.bg",
   alternates: { canonical: "/kontakti" },

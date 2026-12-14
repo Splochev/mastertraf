@@ -6,7 +6,7 @@ import { WebPageSchema } from "@/components/seo/StructuredData";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Услуги – Ремонт, диагностика и поддръжка на заваръчна техника",
+  title: "Услуги – ремонт на заваръчна техника",
   description:
     "Пълен набор от услуги: ремонт на заваръчни апарати, диагностика, пренавиване на трансформатори, усилване на ампераж, рециклиране и изработка по поръчка. София.",
   alternates: { canonical: "/uslugi" },

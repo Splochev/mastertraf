@@ -69,8 +69,8 @@ function parsePrice(text?: string): string | null {
 
 function schemaAvailability(availability: Product["availability"]): string {
   if (availability === "in-stock") return "https://schema.org/InStock";
-  if (availability === "made-to-order") return "https://schema.org/MadeToOrder";
-  return "https://schema.org/PreOrder";
+  // Google does not accept MadeToOrder; BackOrder = can be ordered now, ships later.
+  return "https://schema.org/BackOrder";
 }
 
 /** Bulgaria only; unused items can be returned within 14 days by courier, return shipping paid by the customer. */
@@ -87,10 +87,15 @@ const MERCHANT_RETURN_POLICY = {
 export async function ProductSchema({ product }: { product: Product }) {
   const companyInfo = await getCompanyInfo();
   const url = `${siteConfig.url}/produkti/${product.slug}`;
+  // Only real image files: the gallery may also hold YouTube embeds or links.
   const images = [product.image, ...product.images]
-    .filter((src) => src && !src.includes("<iframe"))
-    .map(absoluteUrl);
+    .filter((src) => src && !/<iframe|youtube\.com|youtu\.be/i.test(src))
+    .map((src) => absoluteUrl(src.trim()))
+    .filter((src) => URL.canParse(src));
   const price = parsePrice(product.price);
+  // Google requires offers, reviews or a rating on Product markup; a product
+  // without a price ("по запитване") would only produce an error.
+  if (!price) return null;
 
   const jsonLd = {
     "@context": "https://schema.org",

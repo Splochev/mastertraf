@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { metaDescription, pageTitle } from "@/utils/seoText";
 import Link from "next/link";
 import { getServices, getServiceBySlug } from "@/data/services";
-import { getCompanyInfo } from "@/data/company";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ServiceSchema } from "@/components/seo/StructuredData";
 import { ImageGallery } from "@/components/ui/ImageGallery";
@@ -22,12 +22,12 @@ export async function generateMetadata({
   if (!service) return {};
 
   return {
-    title: service.titleBg,
-    description: service.descriptionBg,
+    title: pageTitle(service.titleBg),
+    description: metaDescription(service.descriptionBg),
     alternates: { canonical: `/uslugi/${service.slug}` },
     openGraph: {
-      title: service.titleBg,
-      description: service.descriptionBg,
+      title: service.titleBg.trim(),
+      description: metaDescription(service.descriptionBg),
       type: "website",
     },
   };
