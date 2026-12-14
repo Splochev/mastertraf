@@ -7,6 +7,7 @@ export async function GET() {
     data: { user },
   } = await supabase.auth.getUser();
 
+  console.log("triggerDeploy")
   if (!user) {
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   }
