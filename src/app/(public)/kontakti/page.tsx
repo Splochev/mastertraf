@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getCompanyInfo } from "@/data/company";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { ContactPageSchema } from "@/components/seo/StructuredData";
@@ -155,6 +156,64 @@ export default async function ContactPage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
+        </div>
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-2">
+          <section>
+            <h2 className="text-2xl font-bold text-neutral-900">Как да поръчате</h2>
+            <ol className="mt-4 list-decimal space-y-3 pl-5 text-neutral-600">
+              <li>
+                Обадете ни се или ни пишете на имейл. Кажете ни кой продукт ви интересува или опишете
+                задачата – например какви ремонти прави вашата работилница или какви напрежения и мощност
+                са нужни на трансформатора.
+              </li>
+              <li>
+                Ще ви помогнем да изберете подходящия модел и ще потвърдим цената и срока за изработка.
+                Повечето апарати се изработват по поръчка.
+              </li>
+              <li>
+                Когато поръчката е готова, ще ви се обадим, за да уговорим вземане от място или изпращане
+                с куриер.
+              </li>
+            </ol>
+            <p className="mt-4 text-neutral-600">
+              Всички апарати се произвеждат в България и са с 24 месеца гаранция и следгаранционен сервиз.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-bold text-neutral-900">С какво можем да помогнем</h2>
+            <ul className="mt-4 space-y-3 text-neutral-600">
+              <li>
+                <Link href="/produkti/kategoriya/spoteri" className="font-medium text-primary-600 hover:text-primary-700">
+                  Спотери за автотенекеджии
+                </Link>{" "}
+                – апарати за точкова заварка за 220V и 380V, спотери за алуминий и аксесоари.
+              </li>
+              <li>
+                <Link href="/produkti/kategoriya/transformatori" className="font-medium text-primary-600 hover:text-primary-700">
+                  Трансформатори по поръчка
+                </Link>{" "}
+                – монофазни и трифазни, от 100W до 20kW.
+              </li>
+              <li>
+                <Link href="/produkti" className="font-medium text-primary-600 hover:text-primary-700">
+                  Зарядни, стартерно-зарядни и телоподаващи устройства
+                </Link>{" "}
+                – трансформаторни модели за сервизи и работилници.
+              </li>
+              <li>
+                <Link href="/uslugi" className="font-medium text-primary-600 hover:text-primary-700">
+                  Ремонт и диагностика
+                </Link>{" "}
+                – на заваръчни апарати, трансформатори и друга техника, включително от други производители.
+              </li>
+            </ul>
+            <p className="mt-4 text-neutral-600">
+              Ако идвате на място в Овча купел, ви препоръчваме да се обадите предварително, за да сме
+              сигурни, че ще ви посрещнем.
+            </p>
+          </section>
         </div>
       </div>
     </>
